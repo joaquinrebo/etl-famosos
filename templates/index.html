@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        ETL Normalizador
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            ETL Normalizador de Famosos
+        </h1>
+
+        <div class="info">
+
+            <h3>
+                Formato esperado
+            </h3>
+
+            <p>
+                Nombre - YYYY/MM/DD
+            </p>
+
+            <p>
+                Ejemplo:
+            </p>
+
+            <code>
+                Albert Einstein - 1879/03/14
+            </code>
+
+            <br><br>
+
+            <p>
+                Formatos válidos:
+            </p>
+
+            <ul>
+                <li>YYYY/MM/DD</li>
+                <li>YYYY-MM-DD</li>
+                <li>DD/MM/YYYY</li>
+                <li>DD-MM-YYYY</li>
+            </ul>
+
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="archivo"
+                required
+            >
+
+            <button type="submit">
+                Procesar Archivo
+            </button>
+
+        </form>
+
+        {% if resultados %}
+
+        <br>
+
+        <a href="/download">
+
+            <button>
+                Descargar CSV
+            </button>
+
+        </a>
+
+        <table>
+
+            <tr>
+                <th>Nombre</th>
+                <th>Fecha</th>
+                <th>Edad</th>
+                <th>Cumpleaños</th>
+            </tr>
+
+            {% for fila in resultados %}
+
+            <tr>
+
+                <td>{{ fila[0] }}</td>
+                <td>{{ fila[1] }}</td>
+                <td>{{ fila[2] }}</td>
+                <td>{{ fila[3] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
